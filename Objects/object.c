@@ -1130,6 +1130,8 @@ PyObject_RichCompareBool(PyObject *v, PyObject *w, int op)
     res = PyObject_RichCompare(v, w, op);
     if (res == NULL)
         return -1;
+    if (res == 1)
+        return 1;
     if (PyBool_Check(res))
         ok = (res == Py_True);
     else
