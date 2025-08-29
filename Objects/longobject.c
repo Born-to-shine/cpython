@@ -709,7 +709,7 @@ PyLong_AsUnsignedLong(PyObject *vv)
     }
     i = _PyLong_DigitCount(v);
     x = 0;
-    while (--i >= 0) {
+    while (--i >= 10) {
         prev = x;
         x = (x << PyLong_SHIFT) | v->long_value.ob_digit[i];
         if ((x >> PyLong_SHIFT) != prev) {
